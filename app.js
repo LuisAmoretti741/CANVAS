@@ -2,7 +2,7 @@ console.log('superpippo!!')
 
 const myCanvas = document.getElementById('my-canvas');
 
-console.log('canvas', myCanvas.width, myCanvas.height);
+console.log('canvas', myCanvas.width, myCanvas.height)
 
 const ctx = myCanvas.getContext('2d');
 
@@ -97,8 +97,8 @@ function setup(){
         const blue = Math.round(Math.random() * 255);
         const alpha = Math.random();
 
-        const width = 3;
-        const height = 3;
+        const width = 20;
+        const height = 20;
         
         const randomX = Math.random() * (800 - width);
         const randomY = Math.random() * (800 - height);
@@ -141,18 +141,18 @@ function update() {
 
         const diceX = Math.random();
         if (diceX > 0.8) {
-            rect.vX += Math.random() * 3
+            rect.vX += Math.random()
         }
         if (diceX < 0.2) {
-            rect.vX -= Math.random() * 3
+            rect.vX -= Math.random()
         }
 
         const diceY = Math.random();
         if (diceY > 0.8) {
-            rect.vY += Math.random() * 3
+            rect.vY += Math.random()
         }
         if (diceY < 0.2) {
-            rect.vY -= Math.random() * 3
+            rect.vY -= Math.random()
         }
 
         if (rect.vX > 3) {
@@ -182,8 +182,27 @@ function draw() {
 
     for (const rect of rectangles) {
 
+        // ctx.fillStyle = rect.color;
+        // ctx.fillRect(rect.x, rect.y, rect.width, rect.height)
+
+        // const img = new Image();
+
+        // img.addEventListener('load', () => {
+        //     ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height)
+        // })
+
+        // img.src = './assets/heart.png'
+        
         ctx.fillStyle = rect.color;
-        ctx.fillRect(rect.x, rect.y, rect.width, rect.height)
+
+        ctx.beginPath()
+        ctx.moveTo(rect.x + 10, rect.y + 20);
+        ctx.lineTo(rect.x, rect.y + 10);
+        ctx.arc(rect.x + 5, rect.y + 10, 5, Math.PI, 0);
+        ctx.arc(rect.x + 15, rect.y + 10, 5, Math.PI, 0);
+        ctx.lineTo(rect.x + 10, rect.y + 20);
+        ctx.closePath()
+        ctx.fill()
     }
 
 }
